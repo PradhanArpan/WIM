@@ -180,6 +180,75 @@ const FEEDS = [
     },
   },
   {
+    // Rainfall anomaly: this calendar year to date against the
+    // 1991-2020 mean for the same day-of-year window. Answers the
+    // question raw millimetres cannot — is this season normal?
+    // Open-Meteo archive is CORS-clean, so the browser calls it direct.
+    id: 'anomaly',
+    label: 'Rainfall anomaly',
+    provider: 'Open-Meteo archive (ERA5), 1991–2020 baseline',
+    url: (p) => {
+      const now = new Date()
+      const y = now.getUTCFullYear()
+      const mmdd = now.toISOString().slice(5, 10)
+      const base =
+        'https://archive-api.open-meteo.com/v1/archive' +
+        `?latitude=${p.lat}&longitude=${p.lon}` +
+        '&daily=precipitation_sum&timezone=UTC'
+      // one request spanning 1991 to now; we split client-side by year
+      return base + `&start_date=1991-01-01&end_date=${y}-${mmdd}`
+    },
+    extract: (a) => {
+      const days = a?.daily?.time || []
+      const pr = a?.daily?.precipitation_sum || []
+      if (!days.length) return null
+      const now = new Date()
+      const thisYear = now.getUTCFullYear()
+      const cutoff = now.toISOString().slice(5, 10) // MM-DD
+
+      // sum each year's rainfall up to today's day-of-year
+      const byYear = {}
+      for (let i = 0; i < days.length; i++) {
+        const d = days[i]
+        const yr = +d.slice(0, 4)
+        const md = d.slice(5, 10)
+        if (md > cutoff) continue // only year-to-date window
+        const v = pr[i]
+        if (v == null) continue
+        byYear[yr] = (byYear[yr] || 0) + v
+      }
+      const thisYtd = byYear[thisYear]
+      if (thisYtd == null) return null
+
+      // 1991-2020 climatological mean for the same window
+      const baseYears = []
+      for (let yr = 1991; yr <= 2020; yr++) {
+        if (byYear[yr] != null) baseYears.push(byYear[yr])
+      }
+      if (baseYears.length < 15) return null
+      const mean = baseYears.reduce((x, y) => x + y, 0) / baseYears.length
+      const pct = mean > 0 ? (100 * thisYtd) / mean : null
+
+      return {
+        anomYtd: thisYtd,
+        anomMean: mean,
+        anomPct: pct,
+        anomLabel:
+          pct == null
+            ? ''
+            : pct >= 115
+              ? 'well above normal'
+              : pct >= 105
+                ? 'above normal'
+                : pct >= 95
+                  ? 'near normal'
+                  : pct >= 85
+                    ? 'below normal'
+                    : 'well below normal',
+      }
+    },
+  },
+  {
     id: 'climate',
     label: 'Climate outlook 2045',
     provider: 'CMIP6 downscaled via Open-Meteo',
@@ -211,6 +280,22 @@ const METRIC_GROUPS = [
       { field: 'soil', label: 'Soil moisture 3–9 cm', unit: 'm³/m³', digits: 2 },
       { field: 'et0', label: 'Evapotranspiration ET₀', unit: 'mm', digits: 1 },
     ],
+  },
+  {
+    title: 'Is this year normal?',
+    requires: 'anomPct',
+    metrics: [
+      { field: 'anomPct', label: 'Rainfall vs 1991–2020 mean', unit: '%', digits: 0 },
+      { field: 'anomLabel', label: 'Verdict', text: true },
+      { field: 'anomYtd', label: 'This year to date', unit: 'mm', digits: 0 },
+      { field: 'anomMean', label: '30-year mean, same window', unit: 'mm', digits: 0 },
+    ],
+    note:
+      'Rainfall so far this calendar year compared with the 1991–2020 ' +
+      'average for the same period, from the ERA5 reanalysis. This is what ' +
+      '“is the monsoon normal” actually means: 100% is exactly average, ' +
+      'below 85% is a meaningfully dry year. ERA5 is modelled reanalysis, ' +
+      'coarser than a gauge; for an official figure use IMD.',
   },
   {
     title: 'Rivers and terrain',
@@ -324,63 +409,63 @@ const BOUNDARY_URL =
 // ============================================================
 const SAT_LAYERS = [
   {
-    id: 'truecolor', label: 'True colour', group: 'Surface',
+    id: 'truecolor', res: '~250 m', scale: 'district', label: 'True colour', group: 'Surface',
     layer: 'VIIRS_SNPP_CorrectedReflectance_TrueColor', opacity: 1,
     legend: 'VIIRS corrected reflectance — what the satellite sees on the ' +
       'day. Cloud, sediment plumes, snow and flooding are visible directly.',
   },
   {
-    id: 'precip', label: 'Precipitation', group: 'Water',
+    id: 'precip', res: '~11 km', scale: 'state', label: 'Precipitation', group: 'Water',
     layer: 'IMERG_Precipitation_Rate', opacity: 0.75,
     legend: 'GPM IMERG precipitation rate — half-hourly global rainfall ' +
       'from the satellite constellation. Blue is light, red is intense.',
   },
   {
-    id: 'soil', label: 'Soil moisture', group: 'Water',
+    id: 'soil', res: '~36 km', scale: 'state only', label: 'Soil moisture', group: 'Water',
     layer: 'SMAP_L3_Passive_Day_Soil_Moisture', opacity: 0.8,
     legend: 'SMAP passive soil moisture — water held in the top few ' +
       'centimetres of soil. The bridge between rainfall and what a crop ' +
       'actually receives.',
   },
   {
-    id: 'snow', label: 'Snow cover', group: 'Water',
+    id: 'snow', res: '500 m', scale: 'state', label: 'Snow cover', group: 'Water',
     layer: 'MODIS_Terra_Snow_Cover', opacity: 0.8,
     legend: 'MODIS snow cover — seasonal water storage. For Indian rivers ' +
       'this is the Himalayan contribution that sustains dry-season flow.',
   },
   {
-    id: 'sst', label: 'Sea surface temp', group: 'Water',
+    id: 'sst', res: '~1 km', scale: 'regional', label: 'Sea surface temp', group: 'Water',
     layer: 'GHRSST_L4_MUR_Sea_Surface_Temperature', opacity: 0.8,
     legend: 'Sea surface temperature — a driver of monsoon behaviour. ' +
       'Arabian Sea and Bay of Bengal warmth shapes how much moisture ' +
       'reaches the subcontinent.',
   },
   {
-    id: 'lst', label: 'Land surface temp', group: 'Climate',
+    id: 'lst', res: '~1 km', scale: 'district', label: 'Land surface temp', group: 'Climate',
     layer: 'MODIS_Aqua_Land_Surface_Temp_Day', opacity: 0.75,
     legend: 'MODIS daytime land surface temperature — the skin temperature ' +
       'of the ground, a strong proxy for drought and heat stress.',
   },
   {
-    id: 'ndvi', label: 'Vegetation', group: 'Climate',
+    id: 'ndvi', res: '250 m–1 km', scale: 'district', label: 'Vegetation', group: 'Climate',
     layer: 'MODIS_Terra_NDVI_8Day', opacity: 0.8,
     legend: 'MODIS NDVI, 8-day composite — vegetation vigour. Green is ' +
       'dense growth; pale is sparse or stressed cover.',
   },
   {
-    id: 'fires', label: 'Fires', group: 'Climate',
+    id: 'fires', res: '~1 km', scale: 'district', label: 'Fires', group: 'Climate',
     layer: 'MODIS_Combined_Thermal_Anomalies_All', opacity: 0.9,
     legend: 'MODIS thermal anomalies — active fire detections. Dry-season ' +
       'clusters often mark crop residue burning rather than wildfire.',
   },
   {
-    id: 'aerosol', label: 'Aerosol', group: 'Climate',
+    id: 'aerosol', res: '3–10 km', scale: 'state', label: 'Aerosol', group: 'Climate',
     layer: 'MODIS_Combined_Value_Added_AOD', opacity: 0.75,
     legend: 'Aerosol optical depth — dust, smoke and pollution in the air ' +
       'column. High values over the Indo-Gangetic plain are seasonal.',
   },
   {
-    id: 'nightlights', label: 'Night lights', group: 'Human',
+    id: 'nightlights', res: '~750 m', scale: 'district', label: 'Night lights', group: 'Human',
     layer: 'VIIRS_SNPP_DayNightBand_ENCC', opacity: 0.9,
     legend: 'VIIRS day/night band — settlement and activity at night, a ' +
       'rough proxy for where water demand concentrates.',
@@ -1635,7 +1720,7 @@ function App() {
                 <div key={x.id} className="layer-row">
                   <span className="layer-name">
                     {x.label}
-                    <em>{x.group}</em>
+                    <em>{x.res}</em>
                   </span>
                   <input
                     type="range"
@@ -1730,7 +1815,11 @@ function App() {
                 <ul className="legend-list">
                   {activeSats.map((x) => (
                     <li key={x.id}>
-                      <strong>{x.label}</strong> {x.legend}
+                      <strong>{x.label}</strong>
+                      <span className="legend-res">
+                        {x.res} · {x.scale} scale
+                      </span>
+                      {x.legend}
                     </li>
                   ))}
                 </ul>

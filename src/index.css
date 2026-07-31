@@ -2,22 +2,24 @@
   /* WIM instrument palette
      chrome: slate depths · panels: cool paper · data: strata blues
      interactive: gauge amber */
-  --chrome: #0e1c22;
-  --chrome-2: #13252d;
-  --chrome-line: #24404a;
-  --chrome-ink: #dfeef2;
-  --chrome-soft: #7fa2ad;
+  --chrome: #0a1c24;
+  --chrome-2: #102a34;
+  --chrome-line: #2a4b56;
+  --chrome-ink: #f0fafc;
+  --chrome-soft: #a5c0c8;
 
-  --paper: #f2f5f5;
+  --paper: #f3f7f7;
   --panel: #ffffff;
+  --panel-soft: #f8fbfb;
   --ink: #14262c;
   --ink-soft: #4a6069;
-  --ink-faint: #7f939a;
-  --hairline: #d8e1e3;
+  --ink-faint: #5d727a;
+  --hairline: #d5e1e3;
 
-  --amber: #b96e1f;
-  --amber-strong: #a05d14;
-  --amber-wash: #f8ecdd;
+  --amber: #df9748;
+  --amber-strong: #94500d;
+  --amber-wash: #fbf0e2;
+  --brand-deep: #083d4f;
 
   --deep-a: #0b333f;
   --deep-b: #071f28;
@@ -44,6 +46,13 @@
   --font-body: 'Noto Sans', 'Noto Sans Devanagari', 'Noto Sans Kannada',
     system-ui, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(8, 34, 43, 0.05), 0 5px 16px rgba(8, 34, 43, 0.04);
+  --shadow-md: 0 2px 4px rgba(8, 34, 43, 0.05), 0 18px 44px rgba(8, 34, 43, 0.09);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 * {
@@ -52,16 +61,21 @@
 
 html {
   -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 4rem;
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  background: var(--paper);
+  background:
+    radial-gradient(circle at 12% 18%, rgba(111, 191, 212, 0.08), transparent 30rem),
+    var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  font-size: 15.5px;
+  font-size: 16px;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  font-synthesis: none;
 }
 
 #root {
@@ -92,21 +106,52 @@ input {
   font-family: inherit;
 }
 
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
 a {
   color: var(--amber-strong);
 }
 
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
 :focus-visible {
-  outline: 2px solid var(--amber);
-  outline-offset: 2px;
+  outline: 3px solid var(--amber);
+  outline-offset: 3px;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  button,
+  input,
+  [role='option'] {
+    min-height: 44px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }
