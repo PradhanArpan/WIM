@@ -604,12 +604,14 @@ function Clock() {
 function useObservations(place) {
   const [d, setD] = useState(null)
   const [status, setStatus] = useState({}) // feedId -> loading|ok|error|off
+  const [admin, setAdmin] = useState(null)  // resolved state/district in India
   const reqId = useRef(0)
 
   useEffect(() => {
     if (!place) return
     const id = ++reqId.current
     setD(null)
+    setAdmin(null)
     setStatus(Object.fromEntries(FEEDS.map((f) => [f.id, 'loading'])))
 
     // Reverse geocoding runs in the browser on purpose: each visitor
@@ -655,6 +657,14 @@ function useObservations(place) {
       ? resolveAdmin()
       : Promise.resolve(null)
 
+    // Surface the resolved admin so the assistant can send it with a
+    // question (only when the point is inside India).
+    adminPromise.then((a) => {
+      if (id === reqId.current && a && a.countryCode === 'IN' && a.state) {
+        setAdmin(a)
+      }
+    })
+
     FEEDS.forEach((feed) => {
       // Feeds needing administrative context wait for the lookup and
       // switch off cleanly outside India; the rest start immediately.
@@ -689,7 +699,7 @@ function useObservations(place) {
     })
   }, [place])
 
-  return { d, status }
+  return { d, status, admin }
 }
 
 // ------------------------------------------------------------
@@ -1085,7 +1095,7 @@ function pickVoice(lang) {
 // ------------------------------------------------------------
 // Reference desk — the assistant, docked as a console panel
 // ------------------------------------------------------------
-function Console({ prefill }) {
+function Console({ prefill, place, admin }) {
   const [question, setQuestion] = useState('')
   const [result, setResult] = useState(null)
   const [error, setError] = useState(null)
@@ -1173,7 +1183,13 @@ function Console({ prefill }) {
       // cannot answer. The backend JSON-parses the raw body.
       const res = await fetch(BACKEND_URL, {
         method: 'POST',
-        body: JSON.stringify({ question: query }),
+        body: JSON.stringify({
+          question: query,
+          lat: place ? place.lat : undefined,
+          lon: place ? place.lon : undefined,
+          state: admin ? admin.state : undefined,
+          district: admin ? admin.district : undefined,
+        }),
         redirect: 'follow',
       })
       const data = await res.json()
@@ -1492,7 +1508,7 @@ function App() {
   const [osm, setOsm] = useState(null)
   const [osmBusy, setOsmBusy] = useState(false)
   const [prefill, setPrefill] = useState(null)
-  const { d, status } = useObservations(place)
+  const { d, status, admin } = useObservations(place)
 
   // Physical systems load on demand: the Overpass query is heavy and
   // most visitors will not need it.
@@ -1933,7 +1949,7 @@ function App() {
             </div>
           </section>
 
-          <Console prefill={prefill} />
+          <Console prefill={prefill} place={place} admin={admin} />
         </div>
       </div>
 
