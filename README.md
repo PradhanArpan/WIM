@@ -9,6 +9,7 @@ Production website: <https://pradhanarpan.github.io/WIM/>
 
 - `src/`, `public/` — React/Vite web application deployed to GitHub Pages.
 - `apps-script/` — recovered and source-controlled Apps Script backend.
+- `ingestion/` — cloud-only OneDrive discovery, hashing, and registry worker.
 - `supabase/` — schema inventory and the future home of reviewed migrations.
 - `docs/` — cloud architecture, migration status, and operating procedures.
 - `scripts/` — repeatable migration and validation utilities.
@@ -43,3 +44,8 @@ enabled on a public deployment.
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and
 [`docs/MIGRATION_RUNBOOK.md`](docs/MIGRATION_RUNBOOK.md) before changing a live
 deployment.
+
+The cloud worker setup and activation gates are documented in
+[`docs/CLOUD_INGESTION_SETUP.md`](docs/CLOUD_INGESTION_SETUP.md). Scheduling is
+disabled until OneDrive authorization and a non-production Supabase migration
+test have both passed.

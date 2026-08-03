@@ -1,0 +1,72 @@
+name: OneDrive cloud ingestion
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Cloud operation"
+        required: true
+        default: "discover-dry-run"
+        type: choice
+        options:
+          - discover-dry-run
+          - discover-apply
+          - hash-pending
+          - seed-registry
+      max_files:
+        description: "Maximum files to hash"
+        required: false
+        default: "5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: wim-onedrive-ingestion
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      MS_CLIENT_ID: ${{ vars.MS_CLIENT_ID }}
+      ONEDRIVE_REFRESH_TOKEN: ${{ secrets.ONEDRIVE_REFRESH_TOKEN }}
+      SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+      SUPABASE_SERVICE_KEY: ${{ secrets.SUPABASE_SERVICE_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: ingestion/pyproject.toml
+      - name: Install cloud worker
+        run: python -m pip install -e ingestion
+      - name: Validate OneDrive configuration
+        shell: bash
+        run: |
+          test -n "$MS_CLIENT_ID" || { echo "Missing MS_CLIENT_ID repository variable"; exit 1; }
+          test -n "$ONEDRIVE_REFRESH_TOKEN" || { echo "Missing ONEDRIVE_REFRESH_TOKEN secret"; exit 1; }
+      - name: Discover changes without database writes
+        if: inputs.operation == 'discover-dry-run'
+        run: python -m wim_ingest discover --dry-run
+      - name: Validate Supabase configuration
+        if: inputs.operation != 'discover-dry-run'
+        shell: bash
+        run: |
+          test -n "$SUPABASE_URL" || { echo "Missing SUPABASE_URL secret"; exit 1; }
+          test -n "$SUPABASE_SERVICE_KEY" || { echo "Missing SUPABASE_SERVICE_KEY secret"; exit 1; }
+      - name: Apply OneDrive metadata delta
+        if: inputs.operation == 'discover-apply'
+        run: python -m wim_ingest discover
+      - name: Hash a bounded set of changed files
+        if: inputs.operation == 'hash-pending'
+        run: >-
+          python -m wim_ingest hash-pending
+          --max-files ${{ inputs.max_files }}
+          --max-total-bytes 2000000000
+          --max-file-bytes 750000000
+      - name: Seed schema registry
+        if: inputs.operation == 'seed-registry'
+        run: python -m wim_ingest seed-registry ingestion/registry/schema_registry_seed.json
