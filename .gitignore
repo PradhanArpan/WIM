@@ -11,6 +11,20 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
+
+# Cloud deployment credentials and local CLI state
+.clasp.json
+.clasprc.json
+.supabase/
+supabase/.temp/
+
+# Local migration inputs and database exports
+*.docx
+*.dump
+*.sql.gz
 
 # Editor directories and files
 .vscode/*
