@@ -13,6 +13,8 @@ data are brought under version control.
 5. Added the Supabase schema inventory without inventing unknown live DDL.
 6. Made queued rainfall jobs resumable after time limits and surfaced failed
    Supabase writes.
+7. Added a bounded OneDrive Personal cloud worker, a 38-schema registry seed, and
+   isolated `wim_` Supabase ingestion-control migration.
 
 ## Required before any live cutover
 
@@ -23,7 +25,8 @@ data are brought under version control.
    `supabase/schema/expected-contract.md`.
 4. Run the Apps Script modules against a non-production Supabase project.
 5. Replace the legacy URL-password admin panel with identity-based authorization.
-6. Create Microsoft Graph application credentials for server-side OneDrive access.
+6. Register the least-privilege Microsoft Graph public client and complete the
+   one-time device authorization in `CLOUD_INGESTION_SETUP.md`.
 7. Test duplicate, revised, partial, timed-out, and malformed input cases.
 8. Push a reviewed branch and merge through a pull request.
 9. Deploy a new Apps Script version and smoke-test it before changing the website

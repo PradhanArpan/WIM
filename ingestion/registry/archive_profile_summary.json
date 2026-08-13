@@ -1,0 +1,537 @@
+{
+  "root_name": "National Water Data Portal",
+  "file_count": 1204,
+  "total_bytes": 17606388979,
+  "csv_file_count": 1173,
+  "csv_schema_family_count": 38,
+  "readable_csv_count": 1173,
+  "unreadable_csv_count": 0,
+  "year_min": 1900,
+  "year_max": 2030,
+  "exact_duplicate_group_count": 74,
+  "exact_duplicate_member_count": 318,
+  "duplicate_reclaimable_bytes": 520393787,
+  "geospatial_package_count": 30,
+  "csv_with_coordinate_fields": 1159,
+  "csv_with_admin_or_station_fields": 1160,
+  "formats": [
+    {
+      "name": ".csv",
+      "file_count": 1173,
+      "size_bytes": 15056919185
+    },
+    {
+      "name": ".zip",
+      "file_count": 19,
+      "size_bytes": 1087753553
+    },
+    {
+      "name": ".kml",
+      "file_count": 7,
+      "size_bytes": 1201130907
+    },
+    {
+      "name": ".kmz",
+      "file_count": 3,
+      "size_bytes": 256196156
+    },
+    {
+      "name": ".geojson",
+      "file_count": 1,
+      "size_bytes": 4389048
+    },
+    {
+      "name": ".txt",
+      "file_count": 1,
+      "size_bytes": 130
+    }
+  ],
+  "providers": [
+    {
+      "name": "CWC",
+      "file_count": 1146,
+      "size_bytes": 13123862671
+    },
+    {
+      "name": "Karnataka",
+      "file_count": 42,
+      "size_bytes": 3711990978
+    },
+    {
+      "name": "Space Applications Centre",
+      "file_count": 16,
+      "size_bytes": 770535330
+    }
+  ],
+  "collections": [
+    {
+      "name": "Relative Humidity (Telemetry - Hourly), Central Water Commission (CWC)",
+      "file_count": 118,
+      "size_bytes": 762501325
+    },
+    {
+      "name": "Rainfall (Manual - Daily), Central Water Commission (CWC)",
+      "file_count": 108,
+      "size_bytes": 408211560
+    },
+    {
+      "name": "Surface Water Quality (Manual - Physical Parameters), Central Water Commission (CWC)",
+      "file_count": 86,
+      "size_bytes": 42097175
+    },
+    {
+      "name": "Surface Water Quality (Manual - Chemical Parameters), Central Water Commission (CWC)",
+      "file_count": 84,
+      "size_bytes": 58957743
+    },
+    {
+      "name": "Surface Water Quality (Manual - Biological Parameters), Central Water Commission (CWC)",
+      "file_count": 81,
+      "size_bytes": 19644270
+    },
+    {
+      "name": "River Water Level (Manual - Hourly), Central Water Commission (CWC)",
+      "file_count": 62,
+      "size_bytes": 5801405827
+    },
+    {
+      "name": "River Water Level (Telemetry - Hourly), Central Water Commission (CWC)",
+      "file_count": 58,
+      "size_bytes": 1465208754
+    },
+    {
+      "name": "Suspended Sediments (Manual - Daily), Central Water Commission (CWC)",
+      "file_count": 54,
+      "size_bytes": 515677699
+    },
+    {
+      "name": "Suspended Sediments (Manual - Daily), Central Water Commission (CWC)v",
+      "file_count": 54,
+      "size_bytes": 515677699
+    },
+    {
+      "name": "River Discharge (Manual - Daily), Central Water Commission (CWC)",
+      "file_count": 52,
+      "size_bytes": 639332060
+    },
+    {
+      "name": "Rainfall (Manual - Hourly), Central Water Commission (CWC)",
+      "file_count": 41,
+      "size_bytes": 13107214
+    },
+    {
+      "name": "Relative Humidity (Manual - Twice Daily), Central Water Commission (CWC)",
+      "file_count": 41,
+      "size_bytes": 134087307
+    },
+    {
+      "name": "River Velocity & Discharge (Manual - Daily), Central Water Commission (CWC)",
+      "file_count": 38,
+      "size_bytes": 119358015
+    },
+    {
+      "name": "Temperature (Telemetry - Hourly), Central Water Commission (CWC)",
+      "file_count": 35,
+      "size_bytes": 89761407
+    },
+    {
+      "name": "Wind Speed (Manual - Twice Daily), Central Water Commission (CWC)",
+      "file_count": 30,
+      "size_bytes": 190133291
+    },
+    {
+      "name": "Wind Direction (Manual - Hourly), Central Water Commission (CWC)",
+      "file_count": 24,
+      "size_bytes": 35738249
+    },
+    {
+      "name": "Wind Direction (Telemetry - Hourly), Central Water Commission (CWC)",
+      "file_count": 24,
+      "size_bytes": 82070999
+    },
+    {
+      "name": "Wind Speed (Telemetry - Hourly), Central Water Commission (CWC)",
+      "file_count": 24,
+      "size_bytes": 88248440
+    },
+    {
+      "name": "Rainfall Manual Daily Karnataka",
+      "file_count": 21,
+      "size_bytes": 2455195741
+    },
+    {
+      "name": "Atmospheric Pressure (Telemetry - Hourly), Central Water Commission (CWC)",
+      "file_count": 18,
+      "size_bytes": 23967591
+    },
+    {
+      "name": "Sunshine Duration (Telemetry - Hourly), Central Water Commission (CWC)",
+      "file_count": 18,
+      "size_bytes": 30684005
+    },
+    {
+      "name": "Solar Radiation (Telemetry - Hourly), Central Water Commission (CWC)",
+      "file_count": 17,
+      "size_bytes": 40070711
+    },
+    {
+      "name": "Surface Waterbodies",
+      "file_count": 16,
+      "size_bytes": 770535330
+    },
+    {
+      "name": "Sunshine Duration (Manual - Hourly), Central Water Commission (CWC)",
+      "file_count": 15,
+      "size_bytes": 31679089
+    },
+    {
+      "name": "River Discharge (Telemetry - Hourly), Central Water Commission (CWC)",
+      "file_count": 14,
+      "size_bytes": 158524982
+    },
+    {
+      "name": "Snowfall (Manual - Daily), Central Water Commission (CWC)",
+      "file_count": 12,
+      "size_bytes": 18747438
+    },
+    {
+      "name": "CWC Well Water Level Data",
+      "file_count": 11,
+      "size_bytes": 4373883
+    },
+    {
+      "name": "Temperature (Manual - Hourly), Central Water Commission (CWC)",
+      "file_count": 8,
+      "size_bytes": 55506264
+    },
+    {
+      "name": "Ground Water Telemetry Six Hourly Karnataka",
+      "file_count": 7,
+      "size_bytes": 628770461
+    },
+    {
+      "name": "Atmospheric Pressure (Telemetry - Hourly), Karnataka Department",
+      "file_count": 6,
+      "size_bytes": 487709285
+    },
+    {
+      "name": "Karnataka SW SF",
+      "file_count": 5,
+      "size_bytes": 78786330
+    },
+    {
+      "name": "Reservoir Water Storage Level (Manual - Daily) Centre Water Commission",
+      "file_count": 4,
+      "size_bytes": 155210
+    },
+    {
+      "name": "Glacial Lakes",
+      "file_count": 3,
+      "size_bytes": 6388554
+    },
+    {
+      "name": "River polygon",
+      "file_count": 3,
+      "size_bytes": 696453933
+    },
+    {
+      "name": "Ground Water Level Manual Daily Karnataka",
+      "file_count": 3,
+      "size_bytes": 61529161
+    },
+    {
+      "name": "Canal Network",
+      "file_count": 2,
+      "size_bytes": 238363920
+    },
+    {
+      "name": "Reservoir",
+      "file_count": 2,
+      "size_bytes": 328443161
+    },
+    {
+      "name": "River Network",
+      "file_count": 2,
+      "size_bytes": 336223666
+    },
+    {
+      "name": "Water Resource Project",
+      "file_count": 2,
+      "size_bytes": 173061100
+    },
+    {
+      "name": "CWC",
+      "file_count": 1,
+      "size_bytes": 130
+    }
+  ],
+  "state_codes": [
+    {
+      "name": "OD",
+      "file_count": 56
+    },
+    {
+      "name": "MH",
+      "file_count": 55
+    },
+    {
+      "name": "MP",
+      "file_count": 53
+    },
+    {
+      "name": "GJ",
+      "file_count": 52
+    },
+    {
+      "name": "CG",
+      "file_count": 51
+    },
+    {
+      "name": "TN",
+      "file_count": 50
+    },
+    {
+      "name": "TS",
+      "file_count": 47
+    },
+    {
+      "name": "AR",
+      "file_count": 46
+    },
+    {
+      "name": "RJ",
+      "file_count": 46
+    },
+    {
+      "name": "HP",
+      "file_count": 43
+    },
+    {
+      "name": "KA",
+      "file_count": 42
+    },
+    {
+      "name": "UK",
+      "file_count": 38
+    },
+    {
+      "name": "UP",
+      "file_count": 37
+    },
+    {
+      "name": "AP",
+      "file_count": 36
+    },
+    {
+      "name": "KL",
+      "file_count": 31
+    },
+    {
+      "name": "JK",
+      "file_count": 29
+    },
+    {
+      "name": "JH",
+      "file_count": 26
+    },
+    {
+      "name": "WB",
+      "file_count": 26
+    },
+    {
+      "name": "TR",
+      "file_count": 25
+    },
+    {
+      "name": "PY",
+      "file_count": 24
+    },
+    {
+      "name": "AS",
+      "file_count": 23
+    },
+    {
+      "name": "SK",
+      "file_count": 22
+    },
+    {
+      "name": "ML",
+      "file_count": 21
+    },
+    {
+      "name": "HR",
+      "file_count": 20
+    },
+    {
+      "name": "BR",
+      "file_count": 18
+    },
+    {
+      "name": "DL",
+      "file_count": 18
+    },
+    {
+      "name": "MZ",
+      "file_count": 17
+    },
+    {
+      "name": "MN",
+      "file_count": 15
+    },
+    {
+      "name": "PB",
+      "file_count": 10
+    },
+    {
+      "name": "GA",
+      "file_count": 9
+    },
+    {
+      "name": "DN",
+      "file_count": 8
+    },
+    {
+      "name": "DD",
+      "file_count": 7
+    },
+    {
+      "name": "NL",
+      "file_count": 3
+    },
+    {
+      "name": "LK",
+      "file_count": 2
+    },
+    {
+      "name": "TO",
+      "file_count": 1
+    }
+  ],
+  "largest_files": [
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_006_2021_2025.csv",
+      "size_bytes": 522869684,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_006_1991_2020.csv",
+      "size_bytes": 475908282,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_007_1991_2020.csv",
+      "size_bytes": 388687530,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "Karnataka/Karnataka SW SF/Atmospheric Pressure (Telemetry - Hourly), Karnataka Department/pressure_tel_hr_karnataka_ka_2025_2025.csv",
+      "size_bytes": 296693544,
+      "collection": "Atmospheric Pressure (Telemetry - Hourly), Karnataka Department"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_009_1991_2020.csv",
+      "size_bytes": 290705215,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_011_2021_2025.csv",
+      "size_bytes": 271363850,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River polygon/river_polygon_geojson.zip",
+      "size_bytes": 270321552,
+      "collection": "River polygon"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_007_2021_2025.csv",
+      "size_bytes": 265124118,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River Network/river_network.kml",
+      "size_bytes": 261635405,
+      "collection": "River Network"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_031_1991_2020.csv",
+      "size_bytes": 259673038,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River polygon/river_polygon.kmz",
+      "size_bytes": 253857163,
+      "collection": "River polygon"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_009_2021_2025.csv",
+      "size_bytes": 244786204,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_27_2021_2025.csv",
+      "size_bytes": 240630485,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/Reservoir/reservoir.kml",
+      "size_bytes": 239712811,
+      "collection": "Reservoir"
+    },
+    {
+      "relative_path": "Space Applications Centre/Surface Waterbodies/wb_cg.kml",
+      "size_bytes": 236741574,
+      "collection": "Surface Waterbodies"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_031_2021_2025.csv",
+      "size_bytes": 233971888,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_005_1991_2020.csv",
+      "size_bytes": 223343105,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_27_1991_2020.csv",
+      "size_bytes": 194088448,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/Canal Network/canal_network.kml",
+      "size_bytes": 190856399,
+      "collection": "Canal Network"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Telemetry - Hourly), Central Water Commission (CWC)/rwl_tel_hr_cwc_006_2021_2025.csv",
+      "size_bytes": 185715692,
+      "collection": "River Water Level (Telemetry - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_011_1991_2020.csv",
+      "size_bytes": 181355035,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Manual - Hourly), Central Water Commission (CWC)/rwl_manual_hr_cwc_005_2021_2025.csv",
+      "size_bytes": 178753290,
+      "collection": "River Water Level (Manual - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "CWC/River polygon/river_polygon_shp.zip",
+      "size_bytes": 172275218,
+      "collection": "River polygon"
+    },
+    {
+      "relative_path": "CWC/River Water Level (Telemetry - Hourly), Central Water Commission (CWC)/rwl_tel_hr_cwc_005_2021_2025.csv",
+      "size_bytes": 148640758,
+      "collection": "River Water Level (Telemetry - Hourly), Central Water Commission (CWC)"
+    },
+    {
+      "relative_path": "Karnataka/Karnataka SW SF/Rainfall Manual Daily Karnataka/1. karnataka_rainfall_data_1900_1928.csv",
+      "size_bytes": 148054463,
+      "collection": "Rainfall Manual Daily Karnataka"
+    }
+  ]
+}

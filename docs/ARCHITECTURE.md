@@ -7,7 +7,7 @@ data collection to occupy the laptop.
 ```mermaid
 flowchart LR
   U["Researcher / data publisher"] --> O["OneDrive Cloud\nraw files + upload inbox"]
-  O --> I["Controlled ingestion service\nMicrosoft Graph + validators"]
+  O --> I["GitHub Actions cloud worker\nMicrosoft Graph delta + validators"]
   E["External APIs\ndata.gov.in, GEE, others"] --> I
   I --> Q["Review and deduplication"]
   Q --> S["Supabase Postgres\nquery-ready observations + metadata"]
@@ -38,6 +38,13 @@ Every ingestion adapter should calculate a stable source key and content hash.
 An unchanged item is skipped. A new observation is inserted. A corrected source
 record creates a new revision or an audited update; it must not silently destroy
 provenance. Jobs keep a cursor/checkpoint so the next run resumes after a timeout.
+
+For OneDrive Personal, the worker uses delegated `Files.ReadWrite.AppFolder`
+authorization because consumer accounts cannot grant application-only access.
+The Graph delta link is committed only after the corresponding Supabase metadata
+writes succeed, so a failed run replays safely. File bytes exist only in OneDrive
+and a bounded temporary cloud-runner file, which is deleted immediately after
+hashing or parsing.
 
 ## Dashboard composition
 

@@ -25,6 +25,13 @@ supabase/.temp/
 *.docx
 *.dump
 *.sql.gz
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+supabase/audits/*.json
+!supabase/audits/README.md
 
 # Editor directories and files
 .vscode/*
