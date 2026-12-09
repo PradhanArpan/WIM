@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WIM portal: pending list</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <p class="kicker">Water Intelligence Modelling</p>
+  <h1>Pending list, in order</h1>
+  <nav><a href="index.html">Home</a><a href="app/index.html">Demo app</a><a href="work-plan.html">Work plan</a></nav>
+</header>
+<main>
+<p><strong>14 of 27 done.</strong>
+<span class="muted">Built 09 December 2026, 19:38 UTC from commit b0514c8.</span></p>
+<div class="meter"><span style="width:51%"></span></div>
+<p class="note">"Done" from the code means the file or API route exists. It does not by itself prove the
+feature works; tests and a hands-on try do that.</p>
+<div class="scroll"><table>
+<tr><th>#</th><th>Item</th><th>State</th><th>How known</th></tr>
+<tr><th colspan="4">A. Safe base</th></tr>
+<tr><td>1</td><td>Back up the code to a private repository</td><td><span class="done">Done</span></td><td class='muted'>marked by hand</td></tr>
+<tr><td>2</td><td>Fix the database setup (pgvector)</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr><td>3</td><td>Run automatic tests on every push to master</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr class="next"><td>4</td><td>Hands-on check: log in through the browser and run one job with the real worker</td><td>Next</td><td class='muted'>marked by hand</td></tr>
+<tr><th colspan="4">B. Rights entry and approval</th></tr>
+<tr><td>5</td><td>Close the database gap: only reviewers can record a permission</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr><td>6</td><td>A way to appoint reviewers</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr><td>7</td><td>Record rights evidence and reviewer decisions</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr><td>8</td><td>Move a dataset through submit, review, approve or reject</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr><td>9</td><td>Review screen in the web app</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr><th colspan="4">C. One real dataset end to end</th></tr>
+<tr><td>10</td><td>Upload a file through the portal</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr><td>11</td><td>Take one real water dataset from upload to map and query</td><td>Pending</td><td class='muted'>marked by hand</td></tr>
+<tr><th colspan="4">D. Real knowledge search</th></tr>
+<tr><td>12</td><td>Real embedding model in place of the stand-in</td><td>Pending</td><td class='muted'>checked from the code</td></tr>
+<tr><td>13</td><td>Expert review of the draft documents, with sources recorded</td><td>Pending</td><td class='muted'>marked by hand</td></tr>
+<tr><td>14</td><td>Fix the Python type-check errors</td><td><span class="done">Done</span></td><td class='muted'>marked by hand</td></tr>
+<tr><th colspan="4">E. Real connections</th></tr>
+<tr><td>15</td><td>Real login (identity provider)</td><td>Pending</td><td class='muted'>marked by hand</td></tr>
+<tr><td>16</td><td>Connect to the real OneDrive</td><td>Pending</td><td class='muted'>marked by hand</td></tr>
+<tr><td>17</td><td>Download and export with rights checks</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr><th colspan="4">F. Earth observation and maps</th></tr>
+<tr><td>18</td><td>Real satellite analysis: ten Sentinel-2 indices</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr><td>19</td><td>Land cover, radar flood and change detection</td><td>Pending</td><td class='muted'>marked by hand</td></tr>
+<tr><td>20</td><td>District and taluk index results in the portal and on the map</td><td>Pending</td><td class='muted'>marked by hand</td></tr>
+<tr><td>21</td><td>General map with background and data layers</td><td>Pending</td><td class='muted'>marked by hand</td></tr>
+<tr><th colspan="4">G. Wider water intelligence</th></tr>
+<tr><td>22</td><td>Government data connectors (data.gov.in, India-WRIS and others)</td><td>Pending</td><td class='muted'>marked by hand</td></tr>
+<tr><td>23</td><td>Validated hydraulic flood model</td><td>Pending</td><td class='muted'>marked by hand</td></tr>
+<tr><td>24</td><td>Events registry</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr><td>25</td><td>Terrain, hydrology and AI modules</td><td>Pending</td><td class='muted'>marked by hand</td></tr>
+<tr><th colspan="4">H. Operate</th></tr>
+<tr><td>26</td><td>Administration screen</td><td><span class="done">Done</span></td><td class='muted'>checked from the code</td></tr>
+<tr><td>27</td><td>Hosting, backups and monitoring</td><td>Pending</td><td class='muted'>marked by hand</td></tr>
+</table></div>
+</main>
+</body>
+</html>

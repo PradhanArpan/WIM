@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WIM portal: work plan</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <p class="kicker">Water Intelligence Modelling</p>
+  <h1>Portal work plan</h1>
+  <nav><a href="index.html">Home</a><a href="app/index.html">Demo app</a><a href="status.html">Pending list</a></nav>
+</header>
+<main>
+
+<p class="note">This is a plan for a draft platform. For what is finished and what is still pending, use the
+<a href="status.html">pending list</a>, which is rebuilt from the code. This page describes the intended design.</p>
+
+<h2>1. Purpose</h2>
+<p>A portal for water and environmental data in which every dataset carries its source, its usage rights and its
+level of verification, and in which maps, analyses and answers can be traced back to those inputs.</p>
+<p><strong>Success means</strong> a user can register or import a dataset, see its metadata, provenance and rights,
+view it on a map, query it, combine it with another dataset, run an analysis, get a versioned result, trace the
+inputs, understand what may be done with it, and use suitable results through the map and the assistant.</p>
+
+<h2>2. Rules the platform keeps</h2>
+<ul>
+  <li>Public availability is never treated as permission. Unknown rights stay unknown until a reviewer decides.</li>
+  <li>No data changes silently. Decisions are recorded and auditable.</li>
+  <li>Answers cite their source documents.</li>
+  <li>Community observations never become authoritative automatically.</li>
+  <li>The browser never talks to satellite or file services directly, only to the platform's API.</li>
+  <li>Permissions are enforced on the server and in the database, not by hiding buttons.</li>
+</ul>
+
+<h2>3. Who uses it</h2>
+<div class="scroll"><table>
+<tr><th>User</th><th>What they do</th></tr>
+<tr><td>Project member</td><td>Views projects, areas of interest and permitted data.</td></tr>
+<tr><td>Researcher</td><td>Runs analyses and queries documents.</td></tr>
+<tr><td>Data contributor</td><td>Registers datasets and field observations.</td></tr>
+<tr><td>Reviewer</td><td>Decides usage rights and approves or rejects submissions.</td></tr>
+<tr><td>Project admin</td><td>Manages members and their roles.</td></tr>
+</table></div>
+
+<h2>4. How data moves through the portal</h2>
+<ol class="flow">
+  <li>Bring in (upload, OneDrive, connector)</li>
+  <li>Check (format, checksum, duplicates)</li>
+  <li>Register (metadata, provenance)</li>
+  <li>Rights review</li>
+  <li>Approve</li>
+  <li>Use (map, analysis, search)</li>
+  <li>Derived result, registered again</li>
+</ol>
+<p>A derived result keeps a link to its parent datasets, and can never be more permissive than any of them.</p>
+
+<h2>5. The screens</h2>
+<p>The demo opens on an <strong>Observatory</strong>: a satellite map with rainfall and water-balance readouts and the
+document assistant, modelled on the earlier WIM site. It is a preview that reads public map and weather services
+directly. Bringing it into the platform means serving that data through the API (stage F).</p>
+<div class="scroll"><table>
+<tr><th>Screen</th><th>Purpose</th><th>In the demo</th></tr>
+<tr><td>Login</td><td>Identify the user. A real identity provider is planned.</td><td>Any email address</td></tr>
+<tr><td>Projects</td><td>Projects, areas of interest on a map, members and roles.</td><td>Sample data, editable until reload</td></tr>
+<tr><td>Datasets</td><td>Search the registry; see metadata, files, location and rights.</td><td>20 approved documents and one sample shape</td></tr>
+<tr><td>Knowledge</td><td>Ask a question; get an extract with citations.</td><td>Works on the 20 documents, by keyword matching</td></tr>
+<tr><td>Jobs</td><td>Start an analysis and follow it to a result.</td><td>Simulated</td></tr>
+<tr><td>Models</td><td>Trained model versions, parameters and metrics.</td><td>Sample</td></tr>
+<tr><td>Observations</td><td>Field measurements and geotagged submissions.</td><td>Sample</td></tr>
+<tr><td>Organisations</td><td>Institutions that own projects.</td><td>Sample</td></tr>
+<tr><td>Review (planned)</td><td>Queue of items awaiting a rights decision.</td><td>Not built</td></tr>
+</table></div>
+
+<h2>6. Architecture</h2>
+<ol class="flow">
+  <li>Web app (React, TypeScript, MapLibre)</li>
+  <li>API (Python, FastAPI)</li>
+  <li>PostgreSQL with PostGIS and pgvector</li>
+</ol>
+<p>Alongside the API: a background worker (Celery with Redis) for long-running analyses, and S3-compatible object
+storage for files. It is one deployable application divided into modules.</p>
+<div class="scroll"><table>
+<tr><th>Module</th><th>Responsibility</th></tr>
+<tr><td>Core</td><td>Users, organisations, projects, areas of interest, permissions, audit log.</td></tr>
+<tr><td>Datasets and rights</td><td>Registry of datasets and files, provenance, validation, effective rights.</td></tr>
+<tr><td>Ingestion</td><td>Read-only OneDrive scanning and change handling.</td></tr>
+<tr><td>Connectors</td><td>Controlled access to external sources (satellite catalogue, OpenStreetMap water features; government sources planned).</td></tr>
+<tr><td>Jobs, EO, flood, ML</td><td>Analyses: vegetation index, flood extent, model training with explanations.</td></tr>
+<tr><td>Knowledge</td><td>Document indexing and cited retrieval, limited to documents whose rights allow AI use.</td></tr>
+<tr><td>Observations</td><td>Field and community submissions with verification.</td></tr>
+<tr><td>Events, terrain, hydrology, AI</td><td>Reserved; not yet built.</td></tr>
+</table></div>
+
+<h2>7. Rights and trust</h2>
+<p>Each dataset, file, observation and model version has a rights record. Individual permissions (display, download,
+redistribute, commercial use, derivatives, AI use, model training) are each yes, no or unknown. The effective answer
+is the most restrictive across the item, its parent dataset and anything it was derived from, and expiry is applied
+at the time of asking.</p>
+
+<h2>8. Development stages</h2>
+<h3>Done so far: foundation</h3>
+<p>The specification's phases 0 to 10 (scaffold, core, registry, ingestion, storage, map, satellite, flood,
+knowledge, observations, connectors) each have a first implementation, several with simulated back ends, plus the
+web screens above.</p>
+
+<div class="scroll"><table>
+<tr><th>Stage</th><th>Work</th><th>Finished when</th></tr>
+<tr><td>A. Safe base</td><td>Automatic checks on every change; a hands-on run of the app and worker.</td><td>A change cannot be merged unnoticed if tests fail.</td></tr>
+<tr><td>B. Rights entry and approval</td><td>Close the database gap, appoint reviewers, record decisions, review screen.</td><td>A reviewer can approve a dataset in the portal and its effective rights change accordingly.</td></tr>
+<tr><td>C. One real dataset end to end</td><td>File upload, then a real Karnataka water dataset registered, reviewed, mapped and queried; an uploaded, approved document becomes searchable.</td><td>Every step is done in the portal, with no database editing.</td></tr>
+<tr><td>D. Real knowledge search</td><td>A real embedding model; expert review of draft documents; recorded sources.</td><td>Questions in plain language return correct cited passages on a test set.</td></tr>
+<tr><td>E. Real connections</td><td>Real login, real OneDrive, rights-checked download.</td><td>Named users sign in; nothing leaves without a rights check.</td></tr>
+<tr><td>F. Earth observation and maps</td><td>Real satellite analysis (NDVI, then land cover, water indices, radar flood, change), background maps and layers.</td><td>Results are reproducible and checked against known sites.</td></tr>
+<tr><td>G. Wider water intelligence</td><td>Government data connectors, hydraulic flood model, events, terrain, hydrology.</td><td>Each module is validated before its results are shown as more than experimental.</td></tr>
+<tr><td>H. Operate</td><td>Hosting, backups, monitoring, administration screen.</td><td>Restore from backup has been tried successfully.</td></tr>
+</table></div>
+
+<h2>9. Way of working</h2>
+<ul>
+  <li>One small, tested slice at a time, committed separately.</li>
+  <li>Design decisions that change the architecture are written down before code.</li>
+  <li>A pending item counts as done only when its tests pass and it has been tried in the app.</li>
+  <li>Simulated results are always labelled as simulated.</li>
+</ul>
+
+<h2>10. Risks and open decisions</h2>
+<ul>
+  <li>Many seed documents are drafts awaiting expert review, and original sources and licences are not recorded.</li>
+  <li>Standards and government programmes change; governance answers need a "verify at source" warning.</li>
+  <li>Satellite analysis needs an Earth Engine account and cost decisions.</li>
+  <li>Hosting, identity provider and background map source are not yet chosen.</li>
+  <li>Flood outputs must not be used for decisions until a validated model exists.</li>
+</ul>
+</main>
+</body>
+</html>
